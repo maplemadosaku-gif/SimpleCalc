@@ -52,12 +52,6 @@ public class MainActivity extends Activity {
     private void build() {
         boolean night = (getResources().getConfiguration().uiMode
                 & Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES;
-        WindowInsetsController wic = getWindow().getInsetsController();
-        if (wic != null) {
-            int light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
-                    | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
-            wic.setSystemBarsAppearance(night ? 0 : light, light);
-        }
 
         boolean landscape = getResources().getConfiguration().orientation
                 == Configuration.ORIENTATION_LANDSCAPE;
@@ -123,6 +117,14 @@ public class MainActivity extends Activity {
                     LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f));
         }
         setContentView(root);
+
+        // ステータスバーの文字色（画面を作ったあとでないと設定できない）
+        WindowInsetsController wic = getWindow().getInsetsController();
+        if (wic != null) {
+            int light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                    | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS;
+            wic.setSystemBarsAppearance(night ? 0 : light, light);
+        }
         refresh();
     }
 
