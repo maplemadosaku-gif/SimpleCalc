@@ -44,12 +44,11 @@ jobs:
             adb logcat -d AndroidRuntime:E ActivityManager:I '*:S' > runtime.txt || true
             adb shell dumpsys activity activities | grep -i simplecalc | head -20 > activity.txt || true
             adb exec-out screencap -p > screen.png || true
-      - name: Upload result
+      - name: Report
         if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
-          touch crash.txt runtime.txt activity.txt
-          gh release delete crash-check -y --cleanup-tag || true
-          gh release create crash-check crash.txt runtime.txt activity.txt $( [ -s screen.png ] && echo screen.png ) \
-            --title "crash-check" --notes "エミュレーターでの起動チェック" --prerelease
+          for f in crash.txt runtime.txt activity.txt; do
+            [ -f "$f" ] || continue
+            body=$(head -c 6000 "$f" | sed -e 's/%/%25/g' | sed -e ':a;N;$!ba;s/\n/%0A/g')
+            echo "::warning title=$f::${body:-（空）}"
+          done
