@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#F3F4F8</color>
+    <color name="text">#1C1F2B</color>
+    <color name="sub">#7A7F93</color>
+    <color name="key_num">#FFFFFF</color>
+    <color name="key_num_pressed">#E3E5EE</color>
+    <color name="key_fn">#E4E6EF</color>
+    <color name="key_fn_pressed">#D2D5E2</color>
+    <color name="key_op">#FFE3CC</color>
+    <color name="key_op_pressed">#FFD0AA</color>
+    <color name="key_op_text">#E8710A</color>
+    <color name="key_eq">#FF8A1F</color>
+    <color name="key_eq_pressed">#E8710A</color>
+    <color name="icon_bg">#1C1F2B</color>
+</resources>
